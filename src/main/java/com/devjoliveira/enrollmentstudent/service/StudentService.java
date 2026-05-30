@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.devjoliveira.enrollmentstudent.domain.Enrollment;
 import com.devjoliveira.enrollmentstudent.domain.Student;
 import com.devjoliveira.enrollmentstudent.dto.EnrollmentRequestDTO;
+import com.devjoliveira.enrollmentstudent.dto.EnrollmentResponseDTO;
 import com.devjoliveira.enrollmentstudent.dto.StudentRequestDTO;
 import com.devjoliveira.enrollmentstudent.dto.StudentResponseDTO;
 import com.devjoliveira.enrollmentstudent.mapper.StudentMapper;
@@ -35,9 +36,11 @@ public class StudentService {
   }
 
   @Transactional(readOnly = true)
-  public StudentResponseDTO findById(Long id) {
+  public List<EnrollmentResponseDTO> findEnrollmentsByStudentId(Long id) {
     var entity = this.repository.findById(id).orElseThrow(() -> new EntityNotFoundException("Student not found"));
-    return this.mapper.toDTO(entity);
+    return entity.getEnrollments().stream().map(e -> {
+      return new EnrollmentResponseDTO(e.getId(), e.getCourseName(), e.getEnrollmentCode(), e.getStartDate());
+    }).toList();
   }
 
   @Transactional
@@ -70,6 +73,9 @@ public class StudentService {
 
   @Transactional
   public void delete(Long id) {
+    if (!this.repository.existsById(id))
+      throw new EntityNotFoundException("Student not found");
+
     this.repository.deleteById(id);
   }
 

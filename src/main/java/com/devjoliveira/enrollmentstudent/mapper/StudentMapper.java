@@ -1,13 +1,11 @@
 package com.devjoliveira.enrollmentstudent.mapper;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Component;
 
 import com.devjoliveira.enrollmentstudent.domain.Enrollment;
 import com.devjoliveira.enrollmentstudent.domain.Student;
-import com.devjoliveira.enrollmentstudent.dto.EnrollmentRequestDTO;
 import com.devjoliveira.enrollmentstudent.dto.EnrollmentResponseDTO;
 import com.devjoliveira.enrollmentstudent.dto.StudentRequestDTO;
 import com.devjoliveira.enrollmentstudent.dto.StudentResponseDTO;
@@ -23,46 +21,27 @@ public class StudentMapper {
     student.setPhone(request.phone());
 
     student.getEnrollments().clear();
+    List<Enrollment> enrollments = request.enrollments().stream().map(e -> {
+      Enrollment enrollment = new Enrollment();
+      enrollment.setCourseName(e.courseName());
+      enrollment.setEnrollmentCode(e.enrollmentCode());
+      enrollment.setStartDate(e.startDate());
+      enrollment.setStudent(student);
+      return enrollment;
+    }).toList();
 
-    List<Enrollment> list = new ArrayList<Enrollment>();
-    for (EnrollmentRequestDTO enrollment : request.enrollments()) {
-      Enrollment entity = new Enrollment();
-      entity.setCourseName(enrollment.courseName());
-      entity.setEnrollmentCode(enrollment.enrollmentCode());
-      entity.setStartDate(enrollment.startDate());
-      entity.setStudent(student);
-      list.add(entity);
-    }
-
-    student.getEnrollments().addAll(list);
-
+    student.getEnrollments().addAll(enrollments);
     return student;
   }
 
   public StudentResponseDTO toDTO(Student student) {
 
-    List<EnrollmentResponseDTO> enrollments = new ArrayList<EnrollmentResponseDTO>();
+    List<EnrollmentResponseDTO> enrollmentDTOS = student.getEnrollments().stream().map(e -> {
+      return new EnrollmentResponseDTO(e.getId(), e.getCourseName(), e.getEnrollmentCode(), e.getStartDate());
+    }).toList();
 
-    for (Enrollment enrollment : student.getEnrollments()) {
-
-      EnrollmentResponseDTO dto = new EnrollmentResponseDTO(
-          enrollment.getId(),
-          enrollment.getCourseName(),
-          enrollment.getEnrollmentCode(),
-          enrollment.getStartDate());
-
-      enrollments.add(dto);
-
-    }
-
-    StudentResponseDTO studentResponseDTO = new StudentResponseDTO(
-        student.getId(),
-        student.getName(),
-        student.getBirthDate(),
-        student.getPhone(),
-        enrollments);
-
-    return studentResponseDTO;
+    return new StudentResponseDTO(student.getId(), student.getName(), student.getBirthDate(), student.getPhone(),
+        enrollmentDTOS);
 
   }
 

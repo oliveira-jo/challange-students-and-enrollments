@@ -26,3 +26,7 @@ A API deve permitir:
 - Maven
 - Rest Client (arquivo .http para testes)  
 
+## Refactor
+- birthDate - LocalDate - ok 
+- use LocalDetaTime in createAt and updateAt
+-

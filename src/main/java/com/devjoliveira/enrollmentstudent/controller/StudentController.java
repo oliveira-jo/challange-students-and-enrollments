@@ -1,5 +1,7 @@
 package com.devjoliveira.enrollmentstudent.controller;
 
+import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
@@ -12,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.devjoliveira.enrollmentstudent.dto.EnrollmentResponseDTO;
 import com.devjoliveira.enrollmentstudent.dto.StudentRequestDTO;
 import com.devjoliveira.enrollmentstudent.dto.StudentResponseDTO;
 import com.devjoliveira.enrollmentstudent.service.StudentService;
@@ -31,9 +34,9 @@ public class StudentController {
     return ResponseEntity.ok().body(this.service.findAll(pageable));
   }
 
-  @GetMapping("/{id}")
-  public ResponseEntity<StudentResponseDTO> findById(@PathVariable Long id) {
-    return ResponseEntity.ok().body(this.service.findById(id));
+  @GetMapping("/{id}/enrollments")
+  public ResponseEntity<List<EnrollmentResponseDTO>> findEnrollmentsByStudentId(@PathVariable Long id) {
+    return ResponseEntity.ok().body(this.service.findEnrollmentsByStudentId(id));
   }
 
   @PostMapping
