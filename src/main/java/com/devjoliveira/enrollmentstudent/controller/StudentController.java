@@ -19,6 +19,8 @@ import com.devjoliveira.enrollmentstudent.dto.StudentRequestDTO;
 import com.devjoliveira.enrollmentstudent.dto.StudentResponseDTO;
 import com.devjoliveira.enrollmentstudent.service.StudentService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/students")
 public class StudentController {
@@ -40,12 +42,13 @@ public class StudentController {
   }
 
   @PostMapping
-  public ResponseEntity<StudentResponseDTO> save(@RequestBody StudentRequestDTO request) {
+  public ResponseEntity<StudentResponseDTO> save(@RequestBody @Valid StudentRequestDTO request) {
     return ResponseEntity.ok().body(this.service.save(request));
   }
 
   @PutMapping("/{id}")
-  public ResponseEntity<StudentResponseDTO> change(@PathVariable Long id, @RequestBody StudentRequestDTO request) {
+  public ResponseEntity<StudentResponseDTO> change(@PathVariable Long id,
+      @RequestBody @Valid StudentRequestDTO request) {
     return ResponseEntity.ok().body(this.service.change(id, request));
   }
 

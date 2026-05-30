@@ -7,11 +7,11 @@ import jakarta.validation.constraints.NotNull;
 
 public record EnrollmentRequestDTO(
 
-                @NotNull(message = "Enrollment code is required") Long enrollmentCode,
+    @NotNull(message = "Enrollment code is required") Long enrollmentCode,
 
-                @NotBlank(message = "Course name is required") String courseName,
+    @NotBlank(message = "Course name is required") String courseName,
 
-                @NotBlank(message = "Start date is required") LocalDate startDate
+    @NotNull(message = "Start date is required") LocalDate startDate
 
 ) {
 
