@@ -1,0 +1,57 @@
+### SAVE Studants
+POST http://localhost:8080/students
+Content-type: application/json
+{
+    "name": "Jonathan de Oliveira",
+    "phone": "54981140395",
+    "birthDate": "1985-10-06",
+    "enrollments": [
+        {            
+            "enrollmentCode": 12,
+            "courseName": "Sistemas web",
+            "startDate": "2025-12-03"
+        },
+        {            
+            "enrollmentCode": 10,
+            "courseName": "Estrutura de Dados",
+            "startDate": "2025-12-03"
+        }
+    ]
+}
+
+###
+
+### UPDATE Studant
+PUT http://localhost:8080/students/1
+Content-type: application/json
+{
+    "name": "Jonathan de Oliveira",
+    "phone": "54981140395",
+    "birthDate": "1985-10-06",
+    "enrollments": [
+        {            
+            "enrollmentCode": 12,
+            "courseName": "Sistemas web",
+            "startDate": "2025-12-03"
+        }
+    ]
+}
+
+###
+
+### DELETE Studant
+DELETE http://localhost:8080/students/2
+
+###
+
+### List All Students
+GET http://localhost:8080/students
+
+###
+
+### List All Enrollments By Student Id
+GET http://localhost:8080/students/1/enrollments
+
+###
+
+
