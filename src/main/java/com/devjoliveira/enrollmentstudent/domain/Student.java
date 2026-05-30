@@ -1,8 +1,10 @@
 package com.devjoliveira.enrollmentstudent.domain;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -33,8 +35,8 @@ public class Student {
   @Column(name = "update_at")
   private LocalDate updateAt;
 
-  @OneToMany(mappedBy = "student")
-  private List<Enrollment> enrollments;
+  @OneToMany(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true)
+  private List<Enrollment> enrollments = new ArrayList<Enrollment>();
 
   public Student() {
   }
@@ -88,7 +90,7 @@ public class Student {
     this.birthDate = birthDate;
   }
 
-  public LocalDate getcreateAt() {
+  public LocalDate getCreateAt() {
     return createAt;
   }
 

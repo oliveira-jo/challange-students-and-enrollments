@@ -19,7 +19,6 @@ public class Enrollment {
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
-
   private Long id;
 
   @Column(name = "enrollment_code")
