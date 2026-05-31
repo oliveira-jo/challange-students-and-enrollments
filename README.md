@@ -15,7 +15,7 @@ A API deve permitir:
   - Listar todos os alunos cadastrados
   - Listar todas as matriculas de um aluno apartir do seu ID
   - Atualizar os dados cadastrais de um aluno (e suas matrículas)
-  - Remover um aluno (suas matriculas associadas)
+  - Remover um aluno (com suas matriculas associadas)
 
 ## Tecnologias
 
@@ -25,8 +25,3 @@ A API deve permitir:
 - H2 Database
 - Maven
 - Rest Client (arquivo .http para testes)  
-
-## Refactor
-- birthDate - LocalDate - ok 
-- use LocalDetaTime in createAt and updateAt
--

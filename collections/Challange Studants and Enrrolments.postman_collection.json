@@ -1,0 +1,73 @@
+{
+	"info": {
+		"_postman_id": "fd2e3fdb-e448-4a66-8024-1fe6ea7a6536",
+		"name": "Challange Studants and Enrrolments",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "28475730"
+	},
+	"item": [
+		{
+			"name": "All Studants",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": "http://localhost:8080/students"
+			},
+			"response": []
+		},
+		{
+			"name": "Enrollments by student id",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": "http://localhost:8080/students/1/enrollments"
+			},
+			"response": []
+		},
+		{
+			"name": "Studant by id",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": "http://localhost:8080/students/2"
+			},
+			"response": []
+		},
+		{
+			"name": "Studant",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Jonathan de Oliveira\",\n    \"phone\": \"54981140395\",\n    \"birthDate\": \"1985-10-06\",\n    \"enrollments\": [\n        {            \n            \"enrollmentCode\": 12,\n            \"courseName\": \"Sistemas web\",\n            \"startDate\": \"2025-12-03\"\n        },\n        {            \n            \"enrollmentCode\": 10,\n            \"courseName\": \"Estrutura de Dados\",\n            \"startDate\": \"2025-12-03\"\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:8080/students"
+			},
+			"response": []
+		},
+		{
+			"name": "Studant Copy",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Jonathan de Oliveira\",\n    \"phone\": \"54981140395\",\n    \"birthDate\": \"1985-10-06\",\n    \"enrollments\": [\n        {            \n            \"enrollmentCode\": 1,\n            \"courseName\": \"Sistemas Web\",\n            \"startDate\": \"2025-12-03\"\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:8080/students/1"
+			},
+			"response": []
+		}
+	]
+}

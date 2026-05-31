@@ -1,6 +1,7 @@
 package com.devjoliveira.enrollmentstudent.domain;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,10 +31,10 @@ public class Student {
   private LocalDate birthDate;
 
   @Column(name = "create_at")
-  private LocalDate createAt;
+  private LocalDateTime createAt;
 
   @Column(name = "update_at")
-  private LocalDate updateAt;
+  private LocalDateTime updateAt;
 
   @OneToMany(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true)
   private List<Enrollment> enrollments = new ArrayList<Enrollment>();
@@ -50,12 +51,12 @@ public class Student {
 
   @PrePersist
   public void prePersist() {
-    createAt = LocalDate.now();
+    createAt = LocalDateTime.now();
   }
 
   @PreUpdate
   public void preUpdate() {
-    updateAt = LocalDate.now();
+    updateAt = LocalDateTime.now();
   }
 
   public Long getId() {
@@ -90,11 +91,11 @@ public class Student {
     this.birthDate = birthDate;
   }
 
-  public LocalDate getCreateAt() {
+  public LocalDateTime getCreateAt() {
     return createAt;
   }
 
-  public LocalDate getUpdateAt() {
+  public LocalDateTime getUpdateAt() {
     return updateAt;
   }
 

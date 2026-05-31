@@ -1,6 +1,7 @@
 package com.devjoliveira.enrollmentstudent.domain;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -31,10 +32,10 @@ public class Enrollment {
   private LocalDate startDate;
 
   @Column(name = "create_at")
-  private LocalDate createAt;
+  private LocalDateTime createAt;
 
   @Column(name = "update_at")
-  private LocalDate updateAt;
+  private LocalDateTime updateAt;
 
   @ManyToOne
   @JoinColumn(name = "student_id")
@@ -53,12 +54,12 @@ public class Enrollment {
 
   @PrePersist
   public void prePersist() {
-    createAt = LocalDate.now();
+    createAt = LocalDateTime.now();
   }
 
   @PreUpdate
   public void preUpdate() {
-    updateAt = LocalDate.now();
+    updateAt = LocalDateTime.now();
   }
 
   public Long getId() {
@@ -93,11 +94,11 @@ public class Enrollment {
     this.startDate = startDate;
   }
 
-  public LocalDate getCreateAt() {
+  public LocalDateTime getCreateAt() {
     return createAt;
   }
 
-  public LocalDate getUpdateAt() {
+  public LocalDateTime getUpdateAt() {
     return updateAt;
   }
 

@@ -8,8 +8,8 @@ public record EnrollmentResponseDTO(
                 String courseName,
                 LocalDate startDate) {
 
-        public EnrollmentResponseDTO(Long id, String courseName2, Long enrollmentCode2, LocalDate startDate2) {
-                this(id, enrollmentCode2, courseName2, startDate2);
+        public EnrollmentResponseDTO(Long id, String courseName, Long enrollmentCode, LocalDate startDate) {
+                this(id, enrollmentCode, courseName, startDate);
         }
 
 }
